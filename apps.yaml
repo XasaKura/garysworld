@@ -102,7 +102,7 @@
     default:
       name: lan
       external: true
-- name: zerotier-gateway-test
+- name: zerotier
   descr: ZeroTier gateway with optional configurable NAT
   page: https://www.zerotier.com/
   category: garysworld
