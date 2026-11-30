@@ -6,13 +6,13 @@
     ubuntu:
       image: docker.io/library/ubuntu:24.04
       command: /bin/sh -c "sleep infinity"
-- name: registry-cache-test
+- name: registry-cache-v3-test
   descr: Registry pull-through cache with a persistent directory
   page: https://distribution.github.io/distribution/
   category: garysworld
   services:
     registry:
-      image: docker.io/library/registry:2
+      image: docker.io/library/registry:3
       environment:
         REGISTRY_PROXY_REMOTEURL: https://registry-1.docker.io
         REGISTRY_PROXY_TTL: 24h
