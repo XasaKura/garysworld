@@ -6,6 +6,33 @@
     ubuntu:
       image: docker.io/library/ubuntu:24.04
       command: /bin/sh -c "sleep infinity"
+- name: iperf3
+  descr: iperf3 network performance server
+  page: https://github.com/nerdalert/iperf3
+  category: garysworld
+  services:
+    iperf3:
+      image: docker.io/networkstatic/iperf3:latest
+      command: "-s"
+      restart: unless-stopped
+      ports:
+        - 5201:5201:tcp
+- name: homebox
+  descr: Toolbox for home local networks
+  page: https://github.com/XGHeaven/homebox
+  category: garysworld
+  services:
+    homebox:
+      image: docker.io/xgheaven/homebox:latest
+      restart: unless-stopped
+      environment:
+        TZ: Asia/Shanghai
+      ports:
+        - 3300:3300:web
+      volumes:
+        - data:/data
+  volumes:
+    data:
 - name: qbittorrent
   descr: qBittorrent download client
   page: https://www.qbittorrent.org/
