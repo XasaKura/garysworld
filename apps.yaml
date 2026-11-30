@@ -26,6 +26,54 @@
     default:
       name: lan
       external: true
+- name: qbittorrent-gary
+  descr: qBittorrent download client
+  page: https://www.qbittorrent.org/
+  category: garysworld
+  services:
+    qbittorrent:
+      image: lscr.io/linuxserver/qbittorrent:latest
+      environment:
+        TZ: Asia/Shanghai
+        WEBUI_PORT: "8080"
+      volumes:
+        - config:/config
+        - downloads:/downloads
+      ports:
+        - 8088:8080:web
+  volumes:
+    config:
+    downloads:
+- name: mysql-gary
+  descr: MySQL database with persistent storage
+  page: https://www.mysql.com/
+  category: garysworld
+  secrets:
+    mysql_root_password:
+  services:
+    mysql:
+      image: docker.io/library/mysql:8.4
+      environment:
+        MYSQL_ROOT_PASSWORD: "[secret:mysql_root_password]"
+      volumes:
+        - data:/var/lib/mysql
+  volumes:
+    data:
+- name: postgresql-gary
+  descr: PostgreSQL database with persistent storage
+  page: https://www.postgresql.org/
+  category: garysworld
+  secrets:
+    postgres_password:
+  services:
+    postgres:
+      image: docker.io/library/postgres:17
+      environment:
+        POSTGRES_PASSWORD: "[secret:postgres_password]"
+      volumes:
+        - data:/var/lib/postgresql/data
+  volumes:
+    data:
 - name: zerotier-gateway-test
   descr: ZeroTier gateway with optional configurable NAT
   page: https://www.zerotier.com/
