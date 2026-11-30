@@ -74,6 +74,54 @@
         - data:/var/lib/postgresql/data
   volumes:
     data:
+- name: registry-docker
+  descr: Docker Hub pull-through mirror
+  page: https://distribution.github.io/distribution/
+  category: garysworld
+  services:
+    registry:
+      image: docker.io/library/registry:3
+      environment:
+        REGISTRY_PROXY_REMOTEURL: https://registry-1.docker.io
+        REGISTRY_PROXY_TTL: 24h
+        REGISTRY_STORAGE_DELETE_ENABLED: "true"
+        REGISTRY_HTTP_TLS_CERTIFICATE: /certs/server.crt
+        REGISTRY_HTTP_TLS_KEY: /certs/server.key
+        OTEL_TRACES_EXPORTER: none
+      volumes:
+        - cache:/var/lib/registry
+        - certs:/certs
+  volumes:
+    cache:
+    certs:
+  networks:
+    default:
+      name: lan
+      external: true
+- name: registry-ghcr
+  descr: GitHub Container Registry pull-through mirror
+  page: https://distribution.github.io/distribution/
+  category: garysworld
+  services:
+    registry:
+      image: docker.io/library/registry:3
+      environment:
+        REGISTRY_PROXY_REMOTEURL: https://ghcr.io
+        REGISTRY_PROXY_TTL: 24h
+        REGISTRY_STORAGE_DELETE_ENABLED: "true"
+        REGISTRY_HTTP_TLS_CERTIFICATE: /certs/server.crt
+        REGISTRY_HTTP_TLS_KEY: /certs/server.key
+        OTEL_TRACES_EXPORTER: none
+      volumes:
+        - cache:/var/lib/registry
+        - certs:/certs
+  volumes:
+    cache:
+    certs:
+  networks:
+    default:
+      name: lan
+      external: true
 - name: zerotier-gateway-test
   descr: ZeroTier gateway with optional configurable NAT
   page: https://www.zerotier.com/

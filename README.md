@@ -16,4 +16,6 @@ https://raw.githubusercontent.com/XasaKura/garysworld/main/apps.yaml
 
 `registry-cache-v3-test` 使用 Registry 3 和持久化目录；`REGISTRY_PROXY_REMOTEURL` 与 `REGISTRY_PROXY_TTL` 可以在 Apps 中覆盖。测试应用默认没有配置 TLS，生产使用前需单独配置证书。该目录没有容量配额。
 
+`registry-docker` 和 `registry-ghcr` 使用各自的持久化缓存和证书目录；启用前需在各自 `certs` 卷放入 `server.crt`、`server.key`，并配置网络地址和上游连接。绝不把私钥提交到本仓库。
+
 `zerotier-gateway-test` 默认不加入网络、不启用 NAT。可通过 Apps 环境变量设置 `ZEROTIER_JOIN_NETWORKS`、`ZT_NAT_SOURCES`（空格分隔网段）、`ZT_NAT_DESTINATION` 和 `ZT_INTERFACE`。启用 NAT 时，脚本会在缺少 iptables 时安装它；重建后可能再次需要联网安装。ZeroTier 身份存放在 state 卷。此模板仍需完成端到端迁移验证，不能与原网关使用同一身份同时运行。
