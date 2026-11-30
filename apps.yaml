@@ -25,3 +25,43 @@
     default:
       name: lan
       external: true
+- name: zerotier-gateway-test
+  descr: ZeroTier gateway with optional configurable NAT
+  page: https://www.zerotier.com/
+  category: garysworld
+  configs:
+    gateway_start:
+      content: |
+        #!/bin/sh
+        set -eu
+        if [ -n "${ZT_NAT_SOURCES:-}" ]; then
+          command -v iptables >/dev/null || { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y iptables; }
+          test -n "${ZT_NAT_DESTINATION:-}" || { echo 'ZT_NAT_DESTINATION is required' >&2; exit 1; }
+          test -n "${ZT_INTERFACE:-}" || { echo 'ZT_INTERFACE is required' >&2; exit 1; }
+          for source in $ZT_NAT_SOURCES; do
+            iptables -t nat -C POSTROUTING -s "$source" -d "$ZT_NAT_DESTINATION" -o "$ZT_INTERFACE" -j MASQUERADE 2>/dev/null || iptables -t nat -A POSTROUTING -s "$source" -d "$ZT_NAT_DESTINATION" -o "$ZT_INTERFACE" -j MASQUERADE
+          done
+        fi
+        exec /entrypoint.sh
+  services:
+    gateway:
+      image: docker.io/zerotier/zerotier:latest
+      entrypoint: /bin/sh
+      command: /run/zerotier-gateway-start.sh
+      environment:
+        ZEROTIER_JOIN_NETWORKS: ""
+        ZT_NAT_SOURCES: ""
+        ZT_NAT_DESTINATION: ""
+        ZT_INTERFACE: ""
+      configs:
+        - source: gateway_start
+          target: /run/zerotier-gateway-start.sh
+          mode: 0644
+      volumes:
+        - state:/var/lib/zerotier-one
+  volumes:
+    state:
+  networks:
+    default:
+      name: lan
+      external: true
