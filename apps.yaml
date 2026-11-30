@@ -1,11 +1,3 @@
-- name: ubuntu-test
-  descr: Ubuntu container for temporary diagnostics
-  page: https://ubuntu.com/
-  category: garysworld
-  services:
-    ubuntu:
-      image: docker.io/library/ubuntu:24.04
-      command: /bin/sh -c "sleep infinity"
 - name: iperf3
   descr: iperf3 network performance server
   page: https://github.com/nerdalert/iperf3
