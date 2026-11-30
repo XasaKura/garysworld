@@ -17,6 +17,7 @@
         REGISTRY_PROXY_REMOTEURL: https://registry-1.docker.io
         REGISTRY_PROXY_TTL: 24h
         REGISTRY_STORAGE_DELETE_ENABLED: "true"
+        OTEL_TRACES_EXPORTER: none
       volumes:
         - cache:/var/lib/registry
   volumes:
