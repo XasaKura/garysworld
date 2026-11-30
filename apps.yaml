@@ -6,26 +6,6 @@
     ubuntu:
       image: docker.io/library/ubuntu:24.04
       command: /bin/sh -c "sleep infinity"
-- name: registry-cache-v3-test
-  descr: Registry pull-through cache with a persistent directory
-  page: https://distribution.github.io/distribution/
-  category: garysworld
-  services:
-    registry:
-      image: docker.io/library/registry:3
-      environment:
-        REGISTRY_PROXY_REMOTEURL: https://registry-1.docker.io
-        REGISTRY_PROXY_TTL: 24h
-        REGISTRY_STORAGE_DELETE_ENABLED: "true"
-        OTEL_TRACES_EXPORTER: none
-      volumes:
-        - cache:/var/lib/registry
-  volumes:
-    cache:
-  networks:
-    default:
-      name: lan
-      external: true
 - name: qbittorrent-gary
   descr: qBittorrent download client
   page: https://www.qbittorrent.org/
