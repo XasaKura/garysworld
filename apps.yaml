@@ -6,7 +6,7 @@
     ubuntu:
       image: docker.io/library/ubuntu:24.04
       command: /bin/sh -c "sleep infinity"
-- name: qbittorrent-gary
+- name: qbittorrent
   descr: qBittorrent download client
   page: https://www.qbittorrent.org/
   category: garysworld
@@ -24,7 +24,7 @@
   volumes:
     config:
     downloads:
-- name: mysql-gary
+- name: mysql
   descr: MySQL database with persistent storage
   page: https://www.mysql.com/
   category: garysworld
@@ -39,7 +39,7 @@
         - data:/var/lib/mysql
   volumes:
     data:
-- name: postgresql-gary
+- name: postgresql
   descr: PostgreSQL database with persistent storage
   page: https://www.postgresql.org/
   category: garysworld
