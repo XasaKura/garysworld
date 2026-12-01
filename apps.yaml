@@ -1,3 +1,29 @@
+- name: ddns-go
+  descr: Dynamic DNS client with a web interface
+  page: https://github.com/jeessy2/ddns-go
+  category: garysworld
+  services:
+    ddns-go:
+      image: docker.io/jeessy/ddns-go:latest
+      ports:
+        - 9876:9876:web
+      volumes:
+        - config:/root
+  volumes:
+    config:
+- name: lucky
+  descr: Dynamic DNS, reverse proxy and certificate management
+  page: https://github.com/gdy666/lucky
+  category: garysworld
+  services:
+    lucky:
+      image: docker.io/gdy666/lucky:latest
+      ports:
+        - 16601:16601:web
+      volumes:
+        - config:/goodluck
+  volumes:
+    config:
 - name: iperf3
   descr: iperf3 network performance server
   page: https://github.com/nerdalert/iperf3
