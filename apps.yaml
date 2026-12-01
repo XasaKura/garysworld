@@ -162,19 +162,3 @@
       name: lan
       external: true
 
-- name: msd_lite
-  descr: IPTV multicast to HTTP streaming proxy
-  page: https://github.com/rozhuk-im/msd_lite
-  category: garysworld
-  services:
-    msd_lite:
-      image: docker.io/duan2001/msd_lite:latest
-      environment:
-        IFNAME: eth1
-        PORT: "7088"
-      ports:
-        - "7088:7088:tcp:web"
-  networks:
-    default:
-      name: lan
-      external: true
