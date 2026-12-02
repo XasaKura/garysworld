@@ -1,3 +1,22 @@
+- name: librespeed
+  descr: LibreSpeed network speed test
+  page: https://librespeed.org
+  category: garysworld
+  secrets:
+    librespeed_results_password:
+  services:
+    librespeed:
+      image: docker.io/linuxserver/librespeed:latest
+      environment:
+        PASSWORD: "[secret:librespeed_results_password]"
+      secrets:
+        - librespeed_results_password
+      ports:
+        - 3004:80:web
+      volumes:
+        - config:/config
+  volumes:
+    config:
 - name: ddns-go
   descr: Dynamic DNS client with a web interface
   page: https://github.com/jeessy2/ddns-go
