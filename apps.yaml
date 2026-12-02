@@ -118,21 +118,6 @@
         - data19:/var/lib/postgresql
   volumes:
     data19:
-- name: postgresql19
-  descr: PostgreSQL 19 database with persistent storage
-  page: https://www.postgresql.org/
-  category: garysworld
-  secrets:
-    postgres_password:
-  services:
-    postgres:
-      image: docker.io/library/postgres:19
-      environment:
-        POSTGRES_PASSWORD: "[secret:postgres_password]"
-      volumes:
-        - data:/var/lib/postgresql
-  volumes:
-    data:
 - name: registry-docker
   descr: Docker Hub pull-through mirror
   page: https://distribution.github.io/distribution/
