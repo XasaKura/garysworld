@@ -1,4 +1,4 @@
-- name: librespeed
+- name: librespeed-docker
   descr: LibreSpeed network speed test
   page: https://librespeed.org
   category: garysworld
