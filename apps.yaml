@@ -36,11 +36,11 @@
   category: garysworld
   services:
     lucky:
-      image: docker.io/gdy666/lucky:latest
+      image: docker.io/gdy666/lucky:v3.8.1
       ports:
         - 16601:16601:web
       volumes:
-        - config:/goodluck
+        - config:/app/conf
   volumes:
     config:
 - name: iperf3
